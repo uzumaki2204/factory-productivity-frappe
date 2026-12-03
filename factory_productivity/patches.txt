@@ -8,4 +8,5 @@ factory_productivity.patches.refresh_report_validation
 factory_productivity.patches.allow_unplanned_reports
 factory_productivity.patches.refresh_plan_date_validation
 factory_productivity.patches.merge_productivity_line_scopes
+factory_productivity.patches.add_device_indexes
 

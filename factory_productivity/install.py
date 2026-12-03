@@ -50,4 +50,14 @@ def ensure_roles():
 def after_migrate():
     ensure_roles()
     ensure_time_slot()
+    ensure_device_indexes()
     frappe.clear_cache()
+
+
+def ensure_device_indexes():
+    for doctype, index_name in (
+        ("Productivity Report", "productivity_report_device"),
+        ("Productivity Sync Receipt", "productivity_receipt_device"),
+        ("Productivity Line Info", "productivity_line_device"),
+    ):
+        frappe.db.add_index(doctype, ["device"], index_name)
